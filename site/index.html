@@ -69,6 +69,8 @@
   .progressBar{height:100%;background:var(--green-ann);width:0%;transition:width .3s ease;}
 
   h1{font-size:18px;line-height:1.25;font-weight:600;letter-spacing:.2px;margin:0 0 2px;}
+  .titleRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .titleRow h1{margin:0 0 2px;} .titleRow .ver{font:400 11px var(--mono);color:var(--muted);flex:none;}   /* version slot, as in the other apps */
   .purposeLine{font-size:12.5px;line-height:1.5;margin:4px 4px 8px;}   /* suite purpose line: teal, 12.5 px */
   .cmdStrip{display:grid;grid-template-columns:repeat(5,1fr);max-width:340px;margin:0 auto 20px;border:1px solid #333;}
   .cmdStrip div{background:#5f5f5f;font:400 20px/1 Arial,Helvetica,sans-serif;text-align:center;padding:14px 0;border-left:1px solid #4a4a4a;}
@@ -988,7 +990,7 @@ function render(){
     <div class="progressWrap"><div class="progressBar" style="width:${pct}%"></div></div>
   `;
 
-  html += `<h1>${esc(q.flightTitle)}: ${esc(q.flightSub)}</h1>`;
+  html += `<div class="titleRow"><h1>${esc(q.flightTitle)}: ${esc(q.flightSub)}</h1><span class="ver">${APP_VERSION}</span></div>`;
   if(q.isFirstOfFlight && q.flightCont){ html += `<div class="contNote">${esc(q.flightCont)}</div>`; }
   if(q.isFirstOfFlight && FLIGHT_IMAGES[q.flightIdx]){
     const img = FLIGHT_IMAGES[q.flightIdx];
@@ -1186,10 +1188,11 @@ function renderSummary(app){
 
 function restart(){ resetResults(); renderIntro(); window.scrollTo(0,0); }   // back to the entry page, so Study mode can be changed
 
+const APP_VERSION = 'v2.0';   // 01-Dec-2026: first version shown on screen (suite look); bump on every change
 function renderIntro(){
   const app=document.getElementById('app');
   app.innerHTML = `
-    <h1>Know the Score(board)? – a Quiz</h1>
+    <div class="titleRow"><h1>Know the Score(board)? – a Quiz</h1><span class="ver">${APP_VERSION}</span></div>
     <p class="purposeLine"><span style="color:var(--text);">Purpose of this app:</span><span style="color:#3fa7a0;margin-left:6px;">Develop and exhibit a solid understanding of how the Command Line (aka Scoreboard) is the critical check on your navigation and autopilot settings</span></p>
     <div class="cmdStrip" role="img" aria-label="Example Command Line: GPS armed, HDG active, AP engaged, ALT active, GP armed"><div class="w">GPS</div><div class="g">HDG</div><div class="g ap">AP</div><div class="g">ALT</div><div class="w">GP</div></div>
     <p class="sub">The following assumes a Garmin GTN navigator and GFC autopilot. The procedures below are similar on other Garmin navigator/autopilot/PFD combinations. See also:</p>
