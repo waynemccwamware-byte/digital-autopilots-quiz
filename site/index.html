@@ -68,7 +68,7 @@
   .progressWrap{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:10px;}
   .progressBar{height:100%;background:var(--green-ann);width:0%;transition:width .3s ease;}
 
-  h1{font-size:18px;line-height:1.25;font-weight:600;letter-spacing:.2px;margin:0 0 2px;}
+  h1{font-size:19px;line-height:1.25;font-weight:600;letter-spacing:.2px;margin:0 0 2px;}
   .titleRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
   .titleRow h1{margin:0 0 2px;} .titleRow .ver{font:400 11px var(--mono);color:var(--muted);flex:none;}   /* version slot, as in the other apps */
   .purposeLine{font-size:12.5px;line-height:1.5;margin:4px 4px 8px;}   /* suite purpose line: teal, 12.5 px */
@@ -178,7 +178,7 @@
     padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
   .kiBox{border:1.5px solid var(--amber);}
   .kiBox .kiTag{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:.08em;margin-bottom:8px;}
-  .kiBox h3{margin:0 0 10px;font-size:17px;color:var(--amber);}
+  .kiBox h3{margin:0 0 10px;font-size:15px;color:var(--amber);}
   .kiBox p{font-size:14px;line-height:1.6;color:var(--text);margin:0 0 14px;}
   .kiBox .rowBtns{display:flex;align-items:center;gap:10px;}
   .voiceBtn{background:var(--panel2);color:var(--text);border:1px solid var(--line);
@@ -1188,7 +1188,7 @@ function renderSummary(app){
 
 function restart(){ resetResults(); renderIntro(); window.scrollTo(0,0); }   // back to the entry page, so Study mode can be changed
 
-const APP_VERSION = 'v2.0';   // 01-Dec-2026: first version shown on screen (suite look); bump on every change
+const APP_VERSION = 'v2.1';   // 01-Dec-2026: first version shown on screen (suite look); bump on every change
 function renderIntro(){
   const app=document.getElementById('app');
   app.innerHTML = `
