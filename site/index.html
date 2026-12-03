@@ -413,6 +413,9 @@
 @media print{ .ggp-lang-switch{ display:none !important; } }
 </style>
 <!-- GGP-FOOTER-CSS END -->
+<style>/* 02-Dec-2026: title and nav 16 px from the edge on a phone, and on the same line as the other apps on a wide screen */
+.titleRow, body > .ggp-nav-row > .ggp-nav, .purposeLine{ margin-left:4px; }
+</style>
 </head>
 <body>
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" aria-label="GeezerGeek Pilot apps"></nav></div>
@@ -1199,7 +1202,7 @@ function renderSummary(app){
 
 function restart(){ resetResults(); renderIntro(); window.scrollTo(0,0); }   // back to the entry page, so Study mode can be changed
 
-const APP_VERSION = 'v2.4';   // 01-Dec-2026: first version shown on screen (suite look); bump on every change. v2.2 (02-Dec-2026): ‹ All Apps › nav above the app (App Conventions §4a), swipe off during questions
+const APP_VERSION = 'v2.5';   // 01-Dec-2026: first version shown on screen (suite look); bump on every change. v2.2 (02-Dec-2026): ‹ All Apps › nav above the app (App Conventions §4a), swipe off during questions
 function renderIntro(){
   const app=document.getElementById('app');
   app.removeAttribute('data-ggp-noswipe');
