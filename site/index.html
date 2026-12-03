@@ -29,7 +29,7 @@
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);}
   body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%, #171d26 0%, var(--bg) 60%);}   /* suite top glow */
-  #app{max-width:760px;margin:0 auto;
+  #app{max-width:1124px;margin:0 auto;
     padding:calc(6px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));}
 
   .topbar{display:flex;flex-wrap:nowrap;align-items:center;gap:6px 10px;
@@ -246,7 +246,7 @@
   /* App Conventions §3d: 20 px above the title on phones (iPhone status-bar fade) */
   @media screen and (max-width:560px){ #app{ padding-top:calc(20px + env(safe-area-inset-top)); } }
   /* v2.2 (02-Dec-2026): the ‹ All Apps › row (App Conventions §4a) sits above #app, in the same column; it takes #app's top space */
-  body > .ggp-nav-row{ max-width:760px; margin:0 auto 8px; box-sizing:border-box;
+  body > .ggp-nav-row{ max-width:1124px; margin:0 auto 8px; box-sizing:border-box;
     padding:calc(6px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left)); }
   body > .ggp-nav-row + #app{ padding-top:0; }
   @media screen and (max-width:560px){ body > .ggp-nav-row{ padding-top:calc(20px + env(safe-area-inset-top)); } body > .ggp-nav-row + #app{ padding-top:0; } }
@@ -1199,7 +1199,7 @@ function renderSummary(app){
 
 function restart(){ resetResults(); renderIntro(); window.scrollTo(0,0); }   // back to the entry page, so Study mode can be changed
 
-const APP_VERSION = 'v2.2';   // 01-Dec-2026: first version shown on screen (suite look); bump on every change. v2.2 (02-Dec-2026): ‹ All Apps › nav above the app (App Conventions §4a), swipe off during questions
+const APP_VERSION = 'v2.3';   // 01-Dec-2026: first version shown on screen (suite look); bump on every change. v2.2 (02-Dec-2026): ‹ All Apps › nav above the app (App Conventions §4a), swipe off during questions
 function renderIntro(){
   const app=document.getElementById('app');
   app.removeAttribute('data-ggp-noswipe');
